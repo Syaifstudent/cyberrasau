@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cyber Rasau</title>
+
+<style>
+
+/* RESET */
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Segoe UI,sans-serif;
+}
+
+body{
+background:#050b16;
+color:#fff;
+overflow-x:hidden;
+}
+
+/* GRID HALUS */
+body::before{
+content:"";
+position:fixed;
+width:100%;
+height:100%;
+top:0;
+left:0;
+background:
+linear-gradient(rgba(0,255,255,.03) 1px,transparent 1px),
+linear-gradient(90deg,rgba(0,255,255,.03) 1px,transparent 1px);
+background-size:50px 50px;
+z-index:-2;
+}
+
+/* HEADER */
+header{
+text-align:center;
+padding:25px;
+background:#08111f;
+border-bottom:2px solid cyan;
+box-shadow:0 0 15px cyan;
+}
+
+.logo{
+font-size:45px;
+font-weight:bold;
+letter-spacing:5px;
+color:cyan;
+text-shadow:0 0 20px cyan;
+}
+
+/* BREAKING NEWS */
+.breaking{
+background:#d40000;
+padding:10px;
+font-weight:bold;
+overflow:hidden;
+white-space:nowrap;
+}
+
+.breaking span{
+display:inline-block;
+padding-left:100%;
+animation:jalan 15s linear infinite;
+}
+
+@keyframes jalan{
+100%{
+transform:translateX(-150%);
+}
+}
+
+/* CONTAINER CENTER */
+.container{
+max-width:900px;
+margin:40px auto;
+padding:0 15px;
+text-align:center;
+}
+
+/* JUDUL */
+#judul{
+font-size:42px;
+line-height:1.4;
+color:cyan;
+text-shadow:0 0 10px cyan;
+margin-bottom:15px;
+word-wrap:break-word;
+}
+
+/* INFO */
+.info{
+color:#aaa;
+margin-bottom:20px;
+font-size:14px;
+}
+
+/* GAMBAR */
+.hero-img{
+width:100%;
+border-radius:20px;
+box-shadow:0 0 20px cyan;
+margin-bottom:20px;
+}
+
+/* ISI BERITA (KOTAK RAPI) */
+#isiBerita{
+background:rgba(8,17,31,.9);
+backdrop-filter:blur(8px);
+padding:25px;
+border-radius:20px;
+line-height:1.9;
+font-size:17px;
+text-align:justify;
+box-shadow:0 0 15px rgba(0,255,255,.15);
+
+/* PENTING: supaya tidak keluar */
+word-break:break-word;
+overflow-wrap:break-word;
+overflow:hidden;
+}
+
+/* FOOTER */
+footer{
+margin-top:40px;
+padding:25px;
+text-align:center;
+background:#08111f;
+border-top:2px solid cyan;
+}
+
+/* HUJAN CYBER SEDIKIT */
+.rain{
+position:fixed;
+width:100%;
+height:100%;
+top:0;
+left:0;
+pointer-events:none;
+z-index:-1;
+overflow:hidden;
+}
+
+.rain span{
+position:absolute;
+color:rgba(0,255,255,.10);
+animation:hujan linear infinite;
+}
+
+@keyframes hujan{
+0%{transform:translateY(-100px);}
+100%{transform:translateY(120vh);}
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+#judul{font-size:28px;}
+.logo{font-size:30px;}
+#isiBerita{font-size:15px;padding:18px;}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="rain" id="rain"></div>
+
+<header>
+<div class="logo">CYBER RASAU</div>
+</header>
+
+<div class="breaking">
+<span>🚨 BREAKING NEWS • Cyber Rasau • Portal Berita Cepat • Akurat • Terpercaya</span>
+</div>
+
+<div class="container">
+
+<h1 id="judul">Memuat Judul...</h1>
+
+<div class="info">
+📅 <span id="tanggal"></span> | ✍️ <span id="penulis"></span>
+</div>
+
+<img src="thumbnail.jpg" class="hero-img">
+
+<div id="isiBerita">Memuat berita...</div>
+
+</div>
+
+<footer>
+<h3>CYBER RASAU</h3>
+<p>Portal Berita Modern Rantau Rasau</p>
+<p>© 2026 Cyber Rasau</p>
+</footer>
+
+<script>
+
+/* HUJAN CYBER SEDIKIT */
+const rain=document.getElementById("rain");
+
+for(let i=0;i<25;i++){
+let span=document.createElement("span");
+span.innerHTML="0101";
+span.style.left=Math.random()*100+"%";
+span.style.fontSize=(10+Math.random()*8)+"px";
+span.style.animationDuration=(6+Math.random()*8)+"s";
+rain.appendChild(span);
+}
+
+/* AMBIL BERITA DARI TXT */
+fetch("berita.txt")
+.then(res=>res.text())
+.then(data=>{
+
+let judul=data.match(/Judul:(.*)/i);
+let tanggal=data.match(/Tanggal:(.*)/i);
+let penulis=data.match(/Penulis:(.*)/i);
+let isi=data.split("Isi:")[1];
+
+if(judul) document.getElementById("judul").innerText=judul[1].trim();
+if(tanggal) document.getElementById("tanggal").innerText=tanggal[1].trim();
+if(penulis) document.getElementById("penulis").innerText=penulis[1].trim();
+
+if(isi)
+document.getElementById("isiBerita").innerHTML=
+isi.replace(/\n/g,"<br><br>");
+
+})
+
+.catch(()=>{
+document.getElementById("isiBerita").innerText="berita.txt tidak ditemukan";
+});
+
+</script>
+
+</body>
+</html>
